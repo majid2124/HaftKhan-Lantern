@@ -30,8 +30,16 @@ jobs:
           fetch-depth: 0
 
       - name: Stamp candidate version
-        run: echo "APP_VERSION=$(./scripts/ci/version.sh generate nightly)" >> "$GITHUB_ENV"
-
+        run: |
+          VERSION="$(./scripts/ci/version.sh generate nightly 2>/dev/null || true)"
+          if [ -z "$VERSION" ]; then
+            VERSION="$(sed -n 's/^version:[[:space:]]*//p' pubspec.yaml | head -n 1)"
+          fi
+          if [ -z "$VERSION" ]; then
+            echo "Could not determine APP_VERSION" >&2
+            exit 1
+          fi
+          echo "APP_VERSION=$VERSION" >> "$GITHUB_ENV"
       - uses: ./.github/actions/setup-go
         with:
           cache-scope: android-abi-candidate
