@@ -19,6 +19,7 @@ import 'package:lantern/features/home/provider/radiance_settings_providers.dart'
 import 'package:lantern/features/home/startup_presentations.dart';
 import 'package:lantern/features/home/home_route_current.dart';
 import 'package:lantern/features/home/vpn_tab.dart';
+import 'package:lantern/features/home/haftkhan_vpn_tab.dart';
 import 'package:lantern/features/onboarding/personal_proxies_intro.dart';
 import 'package:lantern/features/setting/referral_reward_dialog.dart';
 import 'package:lantern/features/action_mode/provider/share_notifier.dart';
@@ -414,10 +415,10 @@ class Home extends HookConsumerWidget {
               ),
       ),
       body: !showUnboundedTab
-          ? const VpnTab()
+          ? const HaftKhanVpnTab()
           : TabBarView(
               controller: tabController,
-              children: const [VpnTab(), ActionModeTab()],
+              children: const [HaftKhanVpnTab(), ActionModeTab()],
             ),
       bottomNavigationBar: !showUnboundedTab || !PlatformUtils.isMobile
           ? null
